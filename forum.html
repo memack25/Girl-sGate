@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Girl's Gate ✧ Forum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>✧˖° Girl's Gate ˚｡⋆₊♡</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="articles.html">📰 Articles</a></li>
+          <li><a href="guides.html">📚 Guides</a></li>
+          <li><a href="forum.html" class="active">✧ Forum</a></li>
+          <li><a href="contact.html">✉ Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2 style="color: #ff4da6; text-align: center; margin-bottom: 20px;">✧ Forum ✧</h2>
+    <p style="text-align: center; color: #999; margin-bottom: 30px;">Find groups, ask questions, and share tips 🌸</p>
+
+    <div class="forum-section">
+      <div class="forum-controls">
+        <input type="text" id="searchInput" placeholder="🔍 Search posts..." oninput="searchPosts()">
+        <select id="sortSelect" onchange="sortPosts()">
+          <option value="date">Sort by: Newest First</option>
+          <option value="title">Sort by: Title</option>
+        </select>
+        <button class="btn" onclick="openNewPostModal()">➕ New Post</button>
+      </div>
+
+      <div id="postsContainer"></div>
+    </div>
+  </div>
+
+  <!-- New Post Modal -->
+  <div id="newPostModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Post</h3>
+        <button class="close-btn" onclick="closeNewPostModal()">&times;</button>
+      </div>
+      <form onsubmit="handleNewPost(event)">
+        <div class="form-group">
+          <label for="postTitle">Post Title:</label>
+          <input type="text" id="postTitle" required>
+        </div>
+
+        <div class="form-group">
+          <label for="postContent">Message:</label>
+          <textarea id="postContent" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Submit Post</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>✧˖° 2025 Girl's Gate ˚｡⋆₊♡</p>
+    <p style="margin-top: 10px; font-size: 0.9rem;">Building a supportive gaming community together 💕</p>
+  </footer>
+
+  <script>
+    let posts = [
+      {
+        id: 1,
+        title: "Looking for Val teammates 💖",
+        content: "Anyone down to play ranked tonight? I main Sage and looking for chill people to queue with. Add me: girlgamer#1234",
+        date: new Date("2025-10-05")
+      },
+      {
+        id: 2,
+        title: "Help with League builds ✨",
+        content: "I'm struggling with Jinx itemization. Any tips from ADC mains? Especially for late game team fights!",
+        date: new Date("2025-10-04")
+      },
+      {
+        id: 3,
+        title: "Guild recruitment 🌸",
+        content: "Our FFXIV guild is recruiting! We're a friendly group focused on casual raiding and housing. LGBT+ friendly and zero tolerance for toxicity.",
+        date: new Date("2025-10-03")
+      },
+      {
+        id: 4,
+        title: "Best beginner FPS setups 🎮",
+        content: "What sensitivity and DPI do you all use? I'm new to FPS games and trying to find what feels right. Currently using 800 DPI / 0.35 sens in Val.",
+        date: new Date("2025-10-01")
+      }
+    ];
+
+    function renderPosts() {
+      const container = document.getElementById('postsContainer');
+      container.innerHTML = '';
+
+      if (posts.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">No posts yet. Be the first to create one!</p>';
+        return;
+      }
+
+      posts.forEach(post => {
+        const postEl = document.createElement('div');
+        postEl.className = 'post';
+        postEl.innerHTML = `
+          <div class="post-header">
+            <div class="post-title">${post.title}</div>
+            <div class="post-date">${formatDate(post.date)}</div>
+          </div>
+          <div class="post-content" id="content-${post.id}">
+            ${post.content}
+          </div>
+        `;
+        
+        postEl.onclick = () => togglePost(post.id);
+        container.appendChild(postEl);
+      });
+    }
+
+    function togglePost(id) {
+      const content = document.getElementById(`content-${id}`);
+      content.classList.toggle('show');
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString('en-US', { 
+        month: 'short', 
+        day: 'numeric', 
+        year: 'numeric' 
+      });
+    }
+
+    function openNewPostModal() {
+      document.getElementById('newPostModal').classList.add('show');
+    }
+
+    function closeNewPostModal() {
+      document.getElementById('newPostModal').classList.remove('show');
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postContent').value = '';
+    }
+
+    function handleNewPost(e) {
+      e.preventDefault();
+      
+      const title = document.getElementById('postTitle').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+
+      if (!title || !content) return;
+
+      const newPost = {
+        id: Date.now(),
+        title: title,
+        content: content,
+        date: new Date()
+      };
+
+      posts.unshift(newPost);
+      renderPosts();
+      closeNewPostModal();
+    }
+
+    function searchPosts() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filteredPosts = posts.filter(post => 
+        post.title.toLowerCase().includes(query) || 
+        post.content.toLowerCase().includes(query)
+      );
+
+      const container = document.getElementById('postsContainer');
+      container.innerHTML = '';
+
+      if (filteredPosts.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">No posts found matching your search.</p>';
+        return;
+      }
+
+      filteredPosts.forEach(post => {
+        const postEl = document.createElement('div');
+        postEl.className = 'post';
+        postEl.innerHTML = `
+          <div class="post-header">
+            <div class="post-title">${post.title}</div>
+            <div class="post-date">${formatDate(post.date)}</div>
+          </div>
+          <div class="post-content" id="content-${post.id}">
+            ${post.content}
+          </div>
+        `;
+        
+        postEl.onclick = () => togglePost(post.id);
+        container.appendChild(postEl);
+      });
+    }
+
+    function sortPosts() {
+      const sortBy = document.getElementById('sortSelect').value;
+
+      if (sortBy === 'date') {
+        posts.sort((a, b) => b.date - a.date);
+      } else if (sortBy === 'title') {
+        posts.sort((a, b) => a.title.localeCompare(b.title));
+      }
+
+      renderPosts();
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+      const modal = document.getElementById('newPostModal');
+      if (event.target === modal) {
+        closeNewPostModal();
+      }
+    }
+
+    // Initialize forum on page load
+    renderPosts();
+  </script>
+</body>
+</html>

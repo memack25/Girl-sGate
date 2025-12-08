@@ -3,100 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Girl’s Gate ✧ Home</title>
+  <title>Girl's Gate ✧ Home</title>
   <link rel="stylesheet" href="style.css">
-
-  <!-- Load Unicode-friendly fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Noto+Sans+JP&display=swap" rel="stylesheet">
-
-  <!-- Internal CSS (specific to homepage) -->
-  <style>
-    body {
-      font-family: 'Quicksand', 'Noto Sans JP', 'Segoe UI Emoji', 'Arial', sans-serif;
-    }
-    .welcome {
-      font-size: 1.4rem;
-      color: #ff5c8d;
-      text-align: center;
-      margin: 20px 0;
-      background-color: #fff0f6;
-      padding: 20px;
-      border-radius: 20px;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-    }
-    .articles article {
-      background-color: #fffafd;
-      border: 2px dashed #ffd6eb;
-      padding: 15px;
-      border-radius: 15px;
-      margin-bottom: 20px;
-    }
-    .articles h3 {
-      margin-top: 0;
-    }
-    .articles a {
-      display: inline-block;
-      margin-top: 10px;
-    }
-  </style>
 </head>
 <body>
-  <!-- Header + Navigation -->
   <header>
-    <h1>✧˖° Girl’s Gate ˚｡⋆₊♡</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">🏠 Home</a></li>
-        <li><a href="articles.html">📰 Articles</a></li>
-        <li><a href="guides.html">📚 Guides</a></li>
-        <li><a href="#">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ Forum</a></li>
-        <li><a href="contact.html">✉ Contact</a></li>
-      </ul>
-    </nav>
+    <div class="header-content">
+      <h1>✧˖° Girl's Gate ˚｡⋆₊♡</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">🏠 Home</a></li>
+          <li><a href="articles.html">📰 Articles</a></li>
+          <li><a href="guides.html">📚 Guides</a></li>
+          <li><a href="forum.html">✧ Forum</a></li>
+          <li><a href="contact.html">✉ Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
+  <div class="container">
+    <div class="hero">
+      <h2>Welcome to Girl's Gate! ♡</h2>
+      <p>A supportive gaming community where we grow together</p>
+      <a href="guides.html" class="btn">🌸 Explore Guides 🌸</a>
+    </div>
 
-  <main>
-    <p class="welcome">ଘ(੭*ˊᵕˋ)੭* ੈ♡‧₊˚ Welcome to Girl’s Gate! Let’s grow together! (｡♥‿♥｡)</p>
+    <div class="card">
+      <h3>✧ Featured Video ✧</h3>
+      <div class="video-container">
+        <iframe src="clip1.mp4" title="clip" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
 
-    <button class="guides-button" onclick="window.location.href='guides.html'">🌸 View Guides 🌸</button>
+    <h2 style="color: #ff4da6; text-align: center; margin-bottom: 30px;">📰 Featured Articles</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🌟 Spotlight: Creator of the Month</h3>
+        <p>Meet our featured female creator who's making waves in the gaming community with incredible content and positive vibes!</p>
+        <a href="articles.html" class="btn">Read more →</a>
+      </div>
 
-    <section class="featured">
-  	<h2>✧ Featured Video ✧</h2>
-  	<div style="display:flex; justify-content:center;">
-   	<div style="width:100%; max-width:900px; position:relative; padding-bottom:56.25%; height:0;">
-     		<iframe src="https://www.youtube.com/embed/qSzjd0hn94c" title="YouTube video player" frameborder="0" allowfullscreen style="position:absolute; top:0; left:0; width:100%; height:100%; border-radius:8px;">
-      		</iframe>
+      <div class="card">
+        <h3>🎮 Latest Game Updates</h3>
+        <p>Stay up to date with the newest patches, balance changes, and exciting content drops across your favorite games.</p>
+        <a href="articles.html" class="btn">Read more →</a>
+      </div>
+
+      <div class="card">
+        <h3>💕 Tips for New Gamers</h3>
+        <p>Just starting your gaming journey? We've got you covered with essential tips, tricks, and welcoming advice!</p>
+        <a href="guides.html" class="btn">Read more →</a>
+      </div>
     </div>
   </div>
-</section>
-    <!-- Featured Articles -->
-    <section class="articles">
-      <h2>📰 Featured Articles</h2>
 
-      <article>
-        <h3>🌟 Spotlight: Female Creator of the Month</h3>
-        <p>Example text</p>
-        <a href="#">Read more ➜</a>
-      </article>
-
-      <article>
-        <h3>🎮 Latest Game Updatse</h3>
-        <p>Example text</p>
-        <a href="#">Read more ➜</a>
-      </article>
-
-      <article>
-        <h3>💕 Tips for New Gamers</h3>
-        <p> Example text</p>
-        <a href="#">Read more ➜</a>
-      </article>
-    </section>
-  </main>
-
-  <!-- Footer -->
   <footer>
-    <p>✧˖° 2025 Girl’s Gate ˚｡⋆₊♡</p>
+    <p>✧˖° 2025 Girl's Gate ˚｡⋆₊♡</p>
+    <p style="margin-top: 10px; font-size: 0.9rem;">Building a supportive gaming community together 💕</p>
   </footer>
 </body>
 </html>

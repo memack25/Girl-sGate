@@ -3,44 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Girl’s Gate - Contact</title>
+  <title>Girl's Gate ✧ Contact</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Contact Girl’s Gate</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="#">Articles</a></li>
-        <li><a href="#">Guides</a></li>
-        <li><a href="#">Forum</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="header-content">
+      <h1>✧˖° Girl's Gate ˚｡⋆₊♡</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="articles.html">📰 Articles</a></li>
+          <li><a href="guides.html">📚 Guides</a></li>
+          <li><a href="forum.html">✧ Forum</a></li>
+          <li><a href="contact.html" class="active">✉ Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h2>Get in Touch</h2>
-    <p>Email: <a href="mailto:info@girlsgate.com">info@girlsgate.com</a></p>
-    <p>Follow us on socials: @girlsgate</p>
+  <div class="container">
+    <h2 style="color: #ff4da6; text-align: center; margin-bottom: 30px;">✉ Get in Touch</h2>
+    
+    <div class="card">
+      <h3>Contact Us</h3>
+      <p style="margin-bottom: 15px;">Have questions, suggestions, or just want to say hi? We'd love to hear from you!</p>
+      <p style="margin-bottom: 15px;">Email: <a href="mailto:info@girlsgate.com" style="color: #ff4da6; text-decoration: none; font-weight: 600;">info@girlsgate.com</a></p>
+      <p style="margin-bottom: 25px;">Follow us on socials: <strong style="color: #ff4da6;">@girlsgate</strong></p>
 
-    <form action="#" method="post">
-      <label for="name">Name:</label><br>
-      <input type="text" id="name" name="name"><br><br>
+      <h3 style="margin-top: 30px; margin-bottom: 20px;">Send us a message 💕</h3>
+      <form onsubmit="handleContactSubmit(event)">
+        <div class="form-group">
+          <label for="contactName">Name:</label>
+          <input type="text" id="contactName" placeholder="Your name" required>
+        </div>
 
-      <label for="email">Email:</label><br>
-      <input type="email" id="email" name="email"><br><br>
+        <div class="form-group">
+          <label for="contactEmail">Email:</label>
+          <input type="email" id="contactEmail" placeholder="your.email@example.com" required>
+        </div>
 
-      <!-- Inline CSS example -->
-      <button type="submit" style="background-color:#ff69b4; color:white; padding:10px 15px; border:none; border-radius:5px; cursor:pointer;">
-        Subscribe
-      </button>
-    </form>
-  </main>
+        <div class="form-group">
+          <label for="contactMessage">Message:</label>
+          <textarea id="contactMessage" placeholder="Tell us what's on your mind..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Message ✨</button>
+      </form>
+
+      <div id="successMessage" style="display: none; margin-top: 20px; padding: 15px; background: #d4f4dd; border-radius: 12px; color: #2d6a3e; text-align: center;">
+        <strong>✓ Message sent successfully!</strong> We'll get back to you soon! 💕
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 30px;">
+      <h3>Join Our Community</h3>
+      <p style="line-height: 1.6; color: #666;">Girl's Gate is all about creating a safe, supportive space for female gamers. Whether you're looking for teammates, guides, or just friendly conversation, you're welcome here!</p>
+      <p style="margin-top: 15px; line-height: 1.6; color: #666;">Check out our <a href="forum.html" style="color: #ff4da6; font-weight: 600;">forum</a> to connect with other members, or browse our <a href="guides.html" style="color: #ff4da6; font-weight: 600;">guides</a> to level up your skills!</p>
+    </div>
+  </div>
 
   <footer>
-    <p> 2025 Girl’s Gate </p>
+    <p>✧˖° 2025 Girl's Gate ˚｡⋆₊♡</p>
+    <p style="margin-top: 10px; font-size: 0.9rem;">Building a supportive gaming community together 💕</p>
   </footer>
+
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      
+      // Show success message
+      document.getElementById('successMessage').style.display = 'block';
+      
+      // Clear form
+      document.getElementById('contactName').value = '';
+      document.getElementById('contactEmail').value = '';
+      document.getElementById('contactMessage').value = '';
+      
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        document.getElementById('successMessage').style.display = 'none';
+      }, 5000);
+      
+      // Scroll to success message
+      document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
 </body>
 </html>
